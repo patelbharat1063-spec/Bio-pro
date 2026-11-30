@@ -21,19 +21,16 @@ for filename, page_no in TARGETS:
     w, h = img.size
     for col_no, crop in enumerate((img.crop((0, 0, w // 2, h)), img.crop((w // 2, 0, w, h))), start=1):
         raw = pytesseract.image_to_string(crop, config="--oem 1 --psm 6")
-        # Split on numbered question starts even when OCR places two questions on one line.
-        chunks = re.split(r"(?<!\\S)(?=\\d{1,3}[.)]\\s+(?=[A-Z]))", raw)
+        chunks = re.split(r"(?<!\S)(?=\d{1,3}[.)]\s+(?=[A-Z]))", raw)
         for chunk in chunks:
             chunk = " ".join(chunk.split())
-            match = re.match(r"^(\\d{1,3})[.)]\\s+", chunk)
+            match = re.match(r"^(\d{1,3})[.)]\s+", chunk)
             if not match:
                 continue
             qno = int(match.group(1))
-            labels = re.findall(r"(?i)(?:^|\\s)\\(?([A-D])[).](?=\\s)", chunk)
-            # Require A-D and reject chunks containing another numbered question.
-            qstarts = re.findall(r"(?<!\\S)\\d{1,3}[.)]\\s+(?=[A-Z])", chunk)
-            label_set = set(x.upper() for x in labels)
-            if len(chunk) < 45 or label_set != set("ABCD") or len(qstarts) > 1:
+            labels = re.findall(r"(?i)(?:^|\s)\(?([A-D])[).](?=\s)", chunk)
+            qstarts = re.findall(r"(?<!\S)\d{1,3}[.)]\s+(?=[A-Z])", chunk)
+            if len(chunk) < 45 or set(x.upper() for x in labels) != set("ABCD") or len(qstarts) > 1:
                 continue
             records.append({
                 "id": hashlib.sha256(f"{filename}:{page_no}:{col_no}:{qno}:{chunk[:120]}".encode()).hexdigest()[:20],
