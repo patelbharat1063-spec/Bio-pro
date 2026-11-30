@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "purpose": "Review-only OCR pilot; column-separated; not approved for app import",
+  "purpose": "Review-only OCR pilot; column-separated; one-question-per-record filter; not approved for app import",
   "source_repository": "https://github.com/manjunath5496/30-Years-NEET-AIPMT-Chapterwise-Paper-and-Solution-Biology",
   "pages_tested": [
     {
@@ -16,7 +16,7 @@
       "page": 10
     }
   ],
-  "records_detected": 47,
+  "records_detected": 45,
   "records": [
     {
       "id": "7c9b61021d6c56bd59bb",
@@ -175,25 +175,13 @@
       "answer": null
     },
     {
-      "id": "e14f37efe72037cef60c",
+      "id": "f0b8121d7260c111cef6",
       "source_file": "91_m72.pdf",
       "source_page": 1,
       "source_column": 2,
-      "source_question_number": 98,
-      "ocr_text": "98. Floral formula of tomato/tobacco is | (a) od Ky s\\pGy (b) og Ky ,CyA,,,G, | fs ay) o$ PAG, 4) OF K.CAGoy | (1992, 1989) 99, Botanical name of cauliflower is (a) Brassica oleracea var. capitata (b) Brassica compesteris (c) Brassica oleracea var. botrytis (d) Brassica oleracea var. gemmifera. (1991) oy",
-      "detected_option_labels": 6,
-      "status": "needs_manual_review",
-      "topic_id": null,
-      "answer": null
-    },
-    {
-      "id": "a9524de2884bc3a2a3a3",
-      "source_file": "91_m72.pdf",
-      "source_page": 1,
-      "source_column": 2,
-      "source_question_number": 100,
-      "ocr_text": "100. og KisC,s;A;5G2) 18 floral formula of (a) Liliaccae (b) Solanaceae (c) Asteraceae (d) Fabaceae. (1991)",
-      "detected_option_labels": 4,
+      "source_question_number": 4,
+      "ocr_text": "4) OF K.CAGoy | (1992, 1989) 99, Botanical name of cauliflower is (a) Brassica oleracea var. capitata (b) Brassica compesteris (c) Brassica oleracea var. botrytis (d) Brassica oleracea var. gemmifera. (1991) oy 100. og KisC,s;A;5G2) 18 floral formula of (a) Liliaccae (b) Solanaceae (c) Asteraceae (d) Fabaceae. (1991)",
+      "detected_option_labels": 8,
       "status": "needs_manual_review",
       "topic_id": null,
       "answer": null
@@ -518,18 +506,6 @@
       "source_question_number": 20,
       "ocr_text": "20. The eye of octopus and eye of cat show different patterns of structure, yet they perform similar function. This is an example of (a) analogous organs that have evolved due to convergent evolution. (b) analogous organs that have evolved due to divergent evolution. (c) homologous organs that have-evolved due to convergent evolution. (d) homologous organs that have evolved due to divergent evolution. (NEET 2013)",
       "detected_option_labels": 4,
-      "status": "needs_manual_review",
-      "topic_id": null,
-      "answer": null
-    },
-    {
-      "id": "c1c5a39d46509b757691",
-      "source_file": "361_m72.pdf",
-      "source_page": 10,
-      "source_column": 2,
-      "source_question_number": 21,
-      "ocr_text": "21. Random unidirectional change in allele frequencies that oecurs by chance in all populationsand especially in small populations is known.as (a)» migration (b) natural selection (c) genetic drift (d) mutation. | (Karnataka NEET 2013)",
-      "detected_option_labels": 3,
       "status": "needs_manual_review",
       "topic_id": null,
       "answer": null
