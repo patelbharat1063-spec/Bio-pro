@@ -18,20 +18,22 @@ for filename, page_no in TARGETS:
     pix = page.get_pixmap(matrix=fitz.Matrix(3.0, 3.0), colorspace=fitz.csGRAY, alpha=False)
     img = Image.open(io.BytesIO(pix.tobytes("png")))
     doc.close()
-    # The source uses two columns; OCR each column separately to avoid mixing rows.
     w, h = img.size
     for col_no, crop in enumerate((img.crop((0, 0, w // 2, h)), img.crop((w // 2, 0, w, h))), start=1):
         raw = pytesseract.image_to_string(crop, config="--oem 1 --psm 6")
-        chunks = re.split(r"(?m)(?=^\s*\d{1,3}[.)]\s+)", raw)
+        # Split on numbered question starts even when OCR places two questions on one line.
+        chunks = re.split(r"(?<!\\S)(?=\\d{1,3}[.)]\\s+(?=[A-Z]))", raw)
         for chunk in chunks:
             chunk = " ".join(chunk.split())
-            match = re.match(r"^(\d{1,3})[.)]\s+", chunk)
+            match = re.match(r"^(\\d{1,3})[.)]\\s+", chunk)
             if not match:
                 continue
             qno = int(match.group(1))
-            labels = re.findall(r"(?i)(?:^|\s)[(]?[A-D][).](?=\s)", chunk)
-            # Reject blocks that likely continue into another question or are not full MCQs.
-            if len(labels) < 3 or len(chunk) < 45:
+            labels = re.findall(r"(?i)(?:^|\\s)\\(?([A-D])[).](?=\\s)", chunk)
+            # Require A-D and reject chunks containing another numbered question.
+            qstarts = re.findall(r"(?<!\\S)\\d{1,3}[.)]\\s+(?=[A-Z])", chunk)
+            label_set = set(x.upper() for x in labels)
+            if len(chunk) < 45 or label_set != set("ABCD") or len(qstarts) > 1:
                 continue
             records.append({
                 "id": hashlib.sha256(f"{filename}:{page_no}:{col_no}:{qno}:{chunk[:120]}".encode()).hexdigest()[:20],
@@ -42,7 +44,7 @@ for filename, page_no in TARGETS:
             })
 out = {
     "schema_version": 1,
-    "purpose": "Review-only OCR pilot; column-separated; not approved for app import",
+    "purpose": "Review-only OCR pilot; column-separated; one-question-per-record filter; not approved for app import",
     "source_repository": "https://github.com/manjunath5496/30-Years-NEET-AIPMT-Chapterwise-Paper-and-Solution-Biology",
     "pages_tested": [{"file": f, "page": p} for f,p in TARGETS],
     "records_detected": len(records),
